@@ -10,4 +10,4 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 - [vol](https://github.com/volromhacking) (direct contribution)
 - [psf](https://github.com/pkmnsnfrn) (direct contribution)
 - [skeli](https://github.com/Skeli789) (indirect contribtion)
-- [sbird]() (indirect contribution)
+- sbird (indirect contribution)
