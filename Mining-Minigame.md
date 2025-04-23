@@ -12,7 +12,7 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 - [skeli](https://github.com/Skeli789) (indirect contribtion)
 - sbird (indirect contribution)
 
-# Docs 
+# Documentation
 - [flags]()
 - [debug]()
 - [dev notes]()
