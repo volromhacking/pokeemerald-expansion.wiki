@@ -11,3 +11,12 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 - [psf](https://github.com/pkmnsnfrn) (direct contribution)
 - [skeli](https://github.com/Skeli789) (indirect contribtion)
 - sbird (indirect contribution)
+
+# Docs 
+- [flags]()
+- [debug]()
+- [dev notes]()
+
+# Tutorials
+- [adding new items]()
+- [deleting items]()
