@@ -15,9 +15,9 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 ## Docs & Tutorials
 - [flags](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#flags)
 - [debug](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#debug)
-- [dev notes]()
-- [adding new items]()
-- [deleting items]()
+- [dev notes](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#dev-notes)
+- [adding new items](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#adding-new-items)
+- [deleting items](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#deleting-items)
 
 # DOCS
 ## Flags
@@ -26,4 +26,4 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 
 # TUTORIALS
 ## Adding new items
-## Deleting old items
+## Deleting items
