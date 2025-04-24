@@ -29,6 +29,8 @@ Currently, there is only one flag (`FLAG_USE_DEFAULT_MESSAGE_BOX`). It specifies
 
 
 ## Debug
+![pokeemerald-2](https://github.com/user-attachments/assets/8e57196f-76ba-459a-bd6b-5712d14c97dc)
+
 This mini game has a debug mode that can be turned on or off like a flag. It too is located in `./include/constants/mining_minigame.h` under the macro `DEBUG_ENABLE_ITEM_GENERATION_OPTIONS`.
 Enabling it, gives you the ability to modify the following things:
 - Amount of items to be generated
@@ -39,8 +41,19 @@ Enabling it, gives you the ability to modify the following things:
 
 The following macro definitions are used to modify the item/stone generation:
 ```c
+#define DEBUG_DESIRED_NUMBER_OF_ITEMS   4                           
+#define DEBUG_MININGID_ITEM1            MININGID_THUNDER_STONE
+#define DEBUG_MININGID_ITEM2            MININGID_THUNDER_STONE
+#define DEBUG_MININGID_ITEM3            MININGID_THUNDER_STONE
+#define DEBUG_MININGID_ITEM4            MININGID_THUNDER_STONE
 
+// Setting one of these to `MININGID_NONE` disables that stone
+#define DEBUG_MININGID_STONE1           MININGID_STONE_MUSHROOM1  
+#define DEBUG_MININGID_STONE2           MININGID_STONE_MUSHROOM2
 ```
+
+> [!TIP]
+> All item and stone IDs, can be found in `./include/constants/mining_minigame.h`
 
 ## Dev notes
 
