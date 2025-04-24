@@ -21,7 +21,27 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 
 # DOCS
 ## Flags
+All flags are located in `./include/constants/mining_minigame.h` and can be turned on/off by setting it to `TRUE` or `FALSE`.
+Currently, there is only one flag (`FLAG_USE_DEFAULT_MESSAGE_BOX`). It specifies which message box to be used in the mini game speech.
+
+![pokeemerald-0](https://github.com/user-attachments/assets/adc2eb7d-9659-495d-82d3-7100e384b72d)
+![pokeemerald-1](https://github.com/user-attachments/assets/33909b8f-c21a-43ed-92e6-588748635244)
+
+
 ## Debug
+This mini game has a debug mode that can be turned on or off like a flag. It too is located in `./include/constants/mining_minigame.h` under the macro `DEBUG_ENABLE_ITEM_GENERATION_OPTIONS`.
+Enabling it, gives you the ability to modify the following things:
+- Amount of items to be generated
+- Amount of stones to be generated
+- Which items to generate
+- Which stones to generate
+- Max. sprite priority, meaning the sprites are visible even tho they aren't dug up
+
+The following macro definitions are used to modify the item/stone generation:
+```c
+
+```
+
 ## Dev notes
 
 # TUTORIALS
