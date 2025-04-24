@@ -76,7 +76,14 @@ The following macro definitions are used to modify the item/stone generation:
 //      `ofs2`:      `1 = 8 px` or `1 = 8x8 tile`
 static void StressLevel_UpdateRelativeToFramePos(u8 offsetIn8, u8 ofs2, u16* ptr);
 ```
-
+```c
+// Draws a tile layer (of the terrain) to the screen.
+// This function is used to make a random sequence of terrain tiles.
+//
+// In the switch statement, for example case 0 and case 1 do the same thing. Thats because the layer is a 3 bit integer (2 * 2 * 2 possible nums) and I want multiple probabilies for
+// other tiles as well. Thats why case 0 and case 1 do the same thing, to increase the probabily of drawing layer_tile 0 to the screen.
+static void Terrain_DrawLayerTileToScreen(u8 x, u8 y, u8 layer, u16* ptr);
+```
 
 # TUTORIALS
 ## Adding new items
