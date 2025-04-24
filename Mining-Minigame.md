@@ -15,6 +15,7 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 > If I forgot someone in the credits list, just create an issue on this repository!
 
 ## Docs & Tutorials
+- [how to open it in game](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#how-to-open-it-in-game)
 - [flags](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#flags)
 - [debug](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#debug)
 - [dev notes](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#dev-notes)
@@ -22,6 +23,15 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 - [deleting items](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#deleting-items)
 
 # DOCS
+## How to open it in game
+The mini game is accessible through code and scripts, but preferably through scripts. \
+The part that needs to be run is just two lines:
+
+```inc
+fadescreen FADE_TO_BLACK
+special StartMining
+```
+
 ## Flags
 All flags are located in `./include/constants/mining_minigame.h` and can be turned on/off by setting it to `TRUE` or `FALSE`.
 Currently, there is only one flag (`FLAG_USE_DEFAULT_MESSAGE_BOX`). It specifies which message box to be used in the mini game speech.
