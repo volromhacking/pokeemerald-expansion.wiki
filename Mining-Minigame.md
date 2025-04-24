@@ -13,10 +13,9 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 - sbird (indirect contribution)
 
 ## Docs & Tutorials
-- [flags]()
-- [debug]()
+- [flags](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#flags)
+- [debug](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#debug)
 - [dev notes]()
-
 - [adding new items]()
 - [deleting items]()
 
