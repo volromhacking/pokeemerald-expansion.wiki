@@ -11,6 +11,8 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 - [psf](https://github.com/pkmnsnfrn) (direct contribution)
 - [skeli](https://github.com/Skeli789) (indirect contribtion)
 - sbird (indirect contribution)
+> [!TIP]
+> If I forgot someone in the credits list, just create an issue on this repository!
 
 ## Docs & Tutorials
 - [flags](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#flags)
