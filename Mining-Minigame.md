@@ -68,6 +68,7 @@ The following macro definitions are used to modify the item/stone generation:
 > All item and stone IDs, can be found in `./include/constants/mining_minigame.h`
 
 ## Dev notes
+Old comments I removed from the source code and archived here if I forgot how something worked.
 ```c
     // Zone Split
     //
