@@ -84,6 +84,31 @@ static void StressLevel_UpdateRelativeToFramePos(u8 offsetIn8, u8 ofs2, u16* ptr
 // other tiles as well. Thats why case 0 and case 1 do the same thing, to increase the probabily of drawing layer_tile 0 to the screen.
 static void Terrain_DrawLayerTileToScreen(u8 x, u8 y, u8 layer, u16* ptr);
 ```
+```c
+// These offset values are important because I dont want the sprites to be placed somewhere regarding the center and not the top left corner
+//
+// Basically what these offset do is this: (c is the center the sprite uses to navigate the position and @ is the point we want, the top left corner; for a 32x32 sprite)
+//
+// @--|--|
+// |--c--|
+// |--|--|
+//
+// x + 16:
+//
+//    @--|--|
+//    c--|--|
+//    |--|--|
+//
+// and finally, y + 16
+//
+//    (@c)--|--|
+//    | - - |--|
+//    | - - |--|
+//
+#define POS_OFFS_32X32 16
+#define POS_OFFS_64X64 32
+```
+
 
 # TUTORIALS
 ## Adding new items
