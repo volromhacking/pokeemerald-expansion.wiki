@@ -68,7 +68,15 @@ The following macro definitions are used to modify the item/stone generation:
 > All item and stone IDs, can be found in `./include/constants/mining_minigame.h`
 
 ## Dev notes
-- Items get generated in their respective zones (there are four zones)
+```c
+    // Zone Split
+    //
+    // The wall is splitted into 4x6 tiles zones. Each zone is reserved for 1 item
+    //
+    // |item1|item3|
+    // |item2|item4|
+```
+
 ```c
 // This function draws the individual frames of the stress level indicator:
 //      - `offsetIn8` represents the offset to the left side of the screen. The bigger that value, the greater the stress level
