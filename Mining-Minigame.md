@@ -68,6 +68,15 @@ The following macro definitions are used to modify the item/stone generation:
 > All item and stone IDs, can be found in `./include/constants/mining_minigame.h`
 
 ## Dev notes
+```c
+// This function draws the individual frames of the stress level indicator:
+//      - `offsetIn8` represents the offset to the left side of the screen. The bigger that value, the greater the stress level
+//      - `ofs2` represents the offset to the right side of the screen which is needed, to make the indicator flow smoothly.
+//      `offsetIn8`: `1 = 32 px` or `1 = 4x 8x8 tiles` afaik
+//      `ofs2`:      `1 = 8 px` or `1 = 8x8 tile`
+static void StressLevel_UpdateRelativeToFramePos(u8 offsetIn8, u8 ofs2, u16* ptr);
+```
+
 
 # TUTORIALS
 ## Adding new items
