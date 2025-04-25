@@ -21,6 +21,7 @@ Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code 
 - [dev notes](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#dev-notes)
 - [adding new items](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#adding-new-items)
 - [deleting items](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#deleting-items)
+- [changing sounds](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#changing-sounds)
 
 # DOCS
 ## How to open it in game
@@ -31,6 +32,7 @@ The part that needs to be run is just two lines:
 fadescreen FADE_TO_BLACK
 special StartMining
 ```
+It can also be accessed through expansions debug menu under the `Utilities...` tab.
 
 ## Flags
 All flags are located in `./include/constants/mining_minigame.h` and can be turned on/off by setting it to `TRUE` or `FALSE`.
@@ -123,3 +125,4 @@ static void Terrain_DrawLayerTileToScreen(u8 x, u8 y, u8 layer, u16* ptr);
 # TUTORIALS
 ## Adding new items
 ## Deleting items
+## Changing sounds
