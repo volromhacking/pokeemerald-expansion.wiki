@@ -84,7 +84,58 @@ The sprite has to be 64px by 64px big and needs to be indexed with a palette wit
 
 Save the `float_stone.png` and `float_stone.pal` file in `./graphics/mining_minigame/items/`.
 
+Now open `include/constants/mining_minigame.h`. We have add a sprite tag and a mining minigame ID. Add these lines:
+```diff
+...
+    MININGID_THUNDER_STONE,
+    MININGID_MOON_STONE,
+    MININGID_SUN_STONE,
+    MININGID_ODD_KEY_STONE,
+    MININGID_SKULL_FOSSIL,
+    MININGID_ARMOR_FOSSIL,
++   MININGID_FLOAT_STONE,
+};
+```
+```diff
+...
+    MINING_TAG_ITEM_ODD_KEY_STONE,
+    MINING_TAG_ITEM_SKULL_FOSSIL,
+    MINING_TAG_ITEM_ARMOR_FOSSIL,
++   MINING_TAG_ITEM_FLOAT_STONE,
 
+    MINING_TAG_STONE_1X4,
+    MINING_TAG_STONE_4X1,
+    MINING_TAG_STONE_2X4,
+    MINING_TAG_STONE_4X2,
+    MINING_TAG_STONE_2X2,
+...
+```
+Now enable the debug system and also enable the item generation options, so we can easily test, if we correctly added the item, later:
+```c
+#define MINING_DEBUG_ENABLE                                 TRUE
+
+#if MINING_DEBUG_ENABLE == TRUE
+    #define MINING_DEBUG_ALL_SPRITES_VISIBLE                TRUE
+    #define MINING_DEBUG_INFINITE_HITS                      FALSE
+    #define MINING_DEBUG_ENABLE_ITEM_GENERATION_OPTIONS     TRUE
+    #define MINING_DEBUG_ENABLE_STONE_GENERATION_OPTIONS    FALSE
+
+    #if MINING_DEBUG_ENABLE_ITEM_GENERATION_OPTIONS == TRUE
+        #define MINING_DEBUG_DESIRED_NUMBER_OF_ITEMS   2
+        #define MINING_DEBUG_MININGID_ITEM1            MININGID_FLOAT_STONE
+        #define MINING_DEBUG_MININGID_ITEM2            MININGID_FLOAT_STONE
+        #define MINING_DEBUG_MININGID_ITEM3            MININGID_THUNDER_STONE
+        #define MINING_DEBUG_MININGID_ITEM4            MININGID_THUNDER_STONE
+    #endif
+
+    #if MINING_DEBUG_ENABLE_STONE_GENERATION_OPTIONS == TRUE
+        #define MINING_DEBUG_MININGID_STONE1           MININGID_STONE_MUSHROOM1
+        #define MINING_DEBUG_MININGID_STONE2           MININGID_STONE_MUSHROOM2
+    #endif
+#endif
+```
+
+That's it with `include/constants/mining_minigame.h`. Now open `src/mining_minigame.c`.
 
 ## Deleting items
 ## Change sounds
