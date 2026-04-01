@@ -76,6 +76,16 @@ The following macro definitions are available:
 
 # TUTORIALS
 ## Adding new items
+This sections explains, how to add new items by showing an example. We are gonna add the "Float Stone" which was introduced in Gen V:
+
+![float_stone](https://github.com/user-attachments/assets/0254ce44-21df-4279-b379-bfae93ff2b12)
+
+The sprite has to be 64px by 64px big and needs to be indexed with a palette with 16 colors where the first color is used as the transparency color.
+
+Save the `float_stone.png` and `float_stone.pal` file in `./graphics/mining_minigame/items/`.
+
+
+
 ## Deleting items
 ## Change sounds
 You can change the sound effects used in the mini game, by just changing a these macros, which are also located in `./include/constants/mining_minigame.h`:
