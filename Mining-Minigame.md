@@ -209,7 +209,7 @@ The next step is to add an entry for the new item, inside `MiningItemList[]`:
 ```
 `.bagItemId` is the item id of the item in the players bag.
 
-The next step is to select a rarity for the item. There are three rarities to select. `Common`, `Uncommon`, `Rare`. I am making this item `Uncommon` by adding the mining id to the respective struct:
+The next step is to select a rarity for the item. There are three rarities to select. `Common`, `Uncommon`, `Rare`. I am making this item `Uncommon` by adding the mining id to the respective table:
 ```diff
 static const u32 ItemRarityTable_Common[] =
 {
