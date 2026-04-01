@@ -16,15 +16,6 @@ Me ([vol](https://github.com/volromhacking)) worked on this for an eternity. **[
 > [!TIP]
 > If I forgot someone in the credits list, just create an issue on this repository!
 
-## Docs & Tutorials
-- [how to open it in game](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#how-to-open-it-in-game)
-- [flags](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#flags)
-- [debug](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#debug)
-- [dev notes](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#dev-notes)
-- [adding new items](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#adding-new-items)
-- [deleting items](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#deleting-items)
-- [changing sounds](https://github.com/volromhacking/pokeemerald-expansion/wiki/Mining-Minigame#changing-sounds)
-
 # DOCS
 ## How to open it in game
 The mini game is accessible through code and scripts, but preferably through scripts. \
