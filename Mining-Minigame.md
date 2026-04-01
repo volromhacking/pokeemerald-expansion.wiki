@@ -279,6 +279,9 @@ The last step is to open `tools/mining_minigame/table.json` and add an entry for
     ],
 ```
 
+If you have followed these steps correctly and run the game, it should look something like this:
+
+
 ## Deleting items
 ## Change sounds
 You can change the sound effects used in the mini game, by just changing a these macros, which are also located in `./include/constants/mining_minigame.h`:
