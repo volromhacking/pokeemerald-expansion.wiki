@@ -36,12 +36,24 @@ special StartMining
 ```
 It can also be accessed through expansions debug menu under the `Utilities...` tab.
 
-## Flags and Settings
+## Flags
 All flags are located in `./include/constants/mining_minigame.h` and can be turned on/off by setting it to `TRUE` or `FALSE`.
 Currently, there is only one flag (`MINING_FLAG_USE_DEFAULT_MESSAGE_BOX`). It specifies which message box to be used in the mini game speech.
 
 ![pokeemerald-0](https://github.com/user-attachments/assets/adc2eb7d-9659-495d-82d3-7100e384b72d)
 ![pokeemerald-1](https://github.com/user-attachments/assets/33909b8f-c21a-43ed-92e6-588748635244)
+
+## Change sounds
+You can change the sound effects used in the mini game, by just changing a these macros, which are also located in `./include/constants/mining_minigame.h`:
+```c
+/*********** SOUNDS ************/
+#define MINING_SE_HIT_HAMMER            SE_M_ROCK_THROW
+#define MINING_SE_HIT_PICKAXE           SE_M_DIG
+#define MINING_SE_HIT_DUG_UP            SE_ICE_STAIRS
+#define MINING_SE_WALL_COLLAPSE         SE_M_EARTHQUAKE
+#define MINING_SE_TOOL_SWITCH           SE_ROTATING_GATE
+#define MINING_SE_ITEM_SPARKLE          SE_RG_CARD_OPEN
+```
 
 ## Debug
 ![pokeemerald-2](https://github.com/user-attachments/assets/8e57196f-76ba-459a-bd6b-5712d14c97dc)
