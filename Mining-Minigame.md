@@ -280,7 +280,13 @@ The last step is to open `tools/mining_minigame/table.json` and add an entry for
 ```
 
 If you have followed these steps correctly and run the game, it should look something like this:
+<img width="240" height="160" alt="pokeemerald-0" src="https://github.com/user-attachments/assets/16e495de-498b-4f84-a129-ddf24012555b" />
+![debug1](https://github.com/user-attachments/assets/9a9b9c83-2711-4b0d-9f84-85ea01a324dc)
 
+Disabling the debug system makes the item work normally as it should behave in a normal playthrough. 
+You might have realized that we skipped the creation of the sprite template or spritepalette struct, or that we have edited a `.json` file.
+That is because I wrote the code in a way that removes a lot of steps that you would normally do manually when adding a new item.
+I wrote a python script that analyzes the item and stone sprites during compile time and autogenerates a table for the sprite which is then used in game to determine how many tiles need to be uncovered and when a tile is dug up.
 
 ## Deleting items
 ## Change sounds
