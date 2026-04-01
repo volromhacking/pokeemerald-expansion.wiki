@@ -288,7 +288,193 @@ You might have realized that we skipped the creation of the sprite template or s
 That is because I wrote the code in a way that removes a lot of steps that you would normally do manually when adding a new item.
 I wrote a python script that analyzes the item and stone sprites during compile time and autogenerates a table for the sprite which is then used in game to determine how many tiles need to be uncovered and when a tile is dug up.
 
-## Deleting items
+## Adding stones
+Adding stones starts similar as adding items. I'll be adding this stone as an example. The sprite has to be stored in `graphics/mining_minigame/stones/`:
+
+<img width="64" height="64" alt="stone_test" src="https://github.com/user-attachments/assets/2b26fec8-2c03-4159-ae16-a34e223c466a" />
+
+The difference is that every stone sprite, has the same palette, which is `graphics/mining_minigame/stones/stones.pal`
+
+Now, open `include/constants/mining_minigames.h` and add the following:
+```diff
+...
+    MINING_TAG_STONE_SNAKE1,
+    MINING_TAG_STONE_SNAKE2,
+    MINING_TAG_STONE_MUSHROOM1,
+    MINING_TAG_STONE_MUSHROOM2,
++   MINING_TAG_STONE_TEST,
+};
+```
+
+```diff
+enum
+{
+    MININGID_NONE,
+    MININGID_STONE_1x4,
+    MININGID_STONE_4x1,
+    MININGID_STONE_2x4,
+    MININGID_STONE_4x2,
+    MININGID_STONE_2x2,
+    MININGID_STONE_3x3,
+    MININGID_STONE_SNAKE1,
+    MININGID_STONE_SNAKE2,
+    MININGID_STONE_MUSHROOM1,
+    MININGID_STONE_MUSHROOM2,
++   MININGID_STONE_TEST,
+    MININGID_HEART_SCALE,
+    MININGID_HARD_STONE,
+    MININGID_REVIVE,
+    MININGID_STAR_PIECE,
+...
+
+```
+
+Change this macro to the last stone, which because I've added it after `MININGID_STONE_MUSHROOM2`, has to be the one I'm adding:
+```diff
+- #define MINING_COUNT_ID_STONE           MININGID_STONE_MUSHROOM2
++ #define MINING_COUNT_ID_STONE           MININGID_STONE_TEST
+```
+
+For debugging purposes and easy checking if we added the stone correctly, enable the debug flag and set both stones to the one we are adding:
+```c
+/*********** DEBUG FLAGS ************/
+#define MINING_DEBUG_ENABLE                                 TRUE
+
+#if MINING_DEBUG_ENABLE == TRUE
+    #define MINING_DEBUG_ALL_SPRITES_VISIBLE                TRUE
+    #define MINING_DEBUG_INFINITE_HITS                      FALSE
+    #define MINING_DEBUG_ENABLE_ITEM_GENERATION_OPTIONS     TRUE
+    #define MINING_DEBUG_ENABLE_STONE_GENERATION_OPTIONS    TRUE
+
+    #if MINING_DEBUG_ENABLE_ITEM_GENERATION_OPTIONS == TRUE
+        #define MINING_DEBUG_DESIRED_NUMBER_OF_ITEMS   2
+        #define MINING_DEBUG_MININGID_ITEM1            MININGID_FLOAT_STONE
+        #define MINING_DEBUG_MININGID_ITEM2            MININGID_FLOAT_STONE
+        #define MINING_DEBUG_MININGID_ITEM3            MININGID_THUNDER_STONE
+        #define MINING_DEBUG_MININGID_ITEM4            MININGID_THUNDER_STONE
+    #endif
+
+    #if MINING_DEBUG_ENABLE_STONE_GENERATION_OPTIONS == TRUE
+        #define MINING_DEBUG_MININGID_STONE1           MININGID_STONE_TEST
+        #define MINING_DEBUG_MININGID_STONE2           MININGID_STONE_TEST
+    #endif
+#endif
+```
+That's it for this file. Now open `src/mining_minigame.c`
+Add the new sprite to the code:
+```diff
+static const u16 gStonePal[] = INCBIN_U16("graphics/mining_minigame/stones/stones.gbapal");
+static const u32 gStone1x4Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_1x4.4bpp.smol");
+static const u32 gStone4x1Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_4x1.4bpp.smol");
+static const u32 gStone2x4Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_2x4.4bpp.smol");
+static const u32 gStone4x2Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_4x2.4bpp.smol");
+static const u32 gStone2x2Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_2x2.4bpp.smol");
+static const u32 gStone3x3Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_3x3.4bpp.smol");
+static const u32 gStoneSnake1Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_snake1.4bpp.smol");
+static const u32 gStoneSnake2Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_snake2.4bpp.smol");
+static const u32 gStoneMushroom1Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_mushroom1.4bpp.smol");
+static const u32 gStoneMushroom2Gfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_mushroom2.4bpp.smol");
++ static const u32 gStoneTestGfx[] = INCBIN_U32("graphics/mining_minigame/stones/stone_test.4bpp.smol");
+```
+Then create a sprite sheet and sprite palette struct:
+```diff
+static const struct CompressedSpriteSheet sSpriteSheet_StoneMushroom2[] =
+{
+    {gStoneMushroom2Gfx, 64 * 64 / 2, MINING_TAG_STONE_MUSHROOM2},
+    {NULL},
+};
+
+static const struct SpritePalette sSpritePal_StoneMushroom2[] =
+{
+    {gStonePal, MINING_TAG_STONE_MUSHROOM2},
+    {NULL},
+};
+
++ static const struct CompressedSpriteSheet sSpriteSheet_StoneTest[] =
++ {
++     {gStoneTestGfx, 64 * 64 / 2, MINING_TAG_STONE_TEST},
++     {NULL},
++ };
++
++ static const struct SpritePalette sSpritePal_StoneTest[] =
++ {
++     {gStonePal, MINING_TAG_STONE_TEST},
++     {NULL},
++ };
+```
+And create a sprite template:
+
+```diff
+static const struct SpriteTemplate gSpriteStoneMushroom2 =
+{
+    .tileTag = MINING_TAG_STONE_MUSHROOM2,
+    .paletteTag = MINING_TAG_STONE_MUSHROOM2,
+    .oam = &gOamItem64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCallbackDummy,
+};
+
++ static const struct SpriteTemplate gSpriteStoneTest =
++ {
++     .tileTag = MINING_TAG_STONE_TEST,
++     .paletteTag = MINING_TAG_STONE_TEST,
++     .oam = &gOamItem64x64,
++     .anims = gDummySpriteAnimTable,
++     .images = NULL,
++     .affineAnims = gDummySpriteAffineAnimTable,
++     .callback = SpriteCallbackDummy,
++ };
+```
+
+Now, go to the function definition of `DrawItemSprite(u8 x, u8 y, u8 itemId, u32 itemNumPalTag, u32 itemStateId)` and add the following case to the switch statement:
+```diff
+...
+        case MININGID_STONE_MUSHROOM2:
+            LoadSpritePalette(sSpritePal_StoneMushroom2);
+            LoadCompressedSpriteSheet(sSpriteSheet_StoneMushroom2);
+            CreateSprite(&gSpriteStoneMushroom2, posX + POS_OFFS_64X64, posY + POS_OFFS_64X64, 3);
+            break;
++       case MININGID_STONE_TEST:
++           LoadSpritePalette(sSpritePal_StoneTest);
++           LoadCompressedSpriteSheet(sSpriteSheet_StoneTest);
++           CreateSprite(&gSpriteStoneTest, posX + POS_OFFS_64X64, posY + POS_OFFS_64X64, 3);
++           break;
+        default: // If Item and not Stone
+            gSpriteTemplate = CreatePaletteAndReturnTemplate(MiningItemList[itemId].tag, itemNumPalTag, itemId);
+            LoadCompressedSpriteSheet(MiningItemList[itemId].sheet);
+            sMiningUiState->buriedItems[itemStateId].spriteId = CreateSprite(&gSpriteTemplate, posX+POS_OFFS_64X64, posY+POS_OFFS_64X64, 3);
+            return;
+            break;
+    }
+...
+```
+
+The last step is to open `tools/mining_minigame/table.json` and add the stone entry to the table:
+```diff
+ "stones": [
+        {
+            "id": "MININGID_STONE_2x2",
+            "path": "./graphics/mining_minigame/stones/stone_2x2.4bpp"
+        },
+...
+        {
+            "id": "MININGID_STONE_MUSHROOM2",
+            "path": "./graphics/mining_minigame/stones/stone_mushroom2.4bpp"
+        },
++       {
++           "id": "MININGID_STONE_TEST",
++           "path": "./graphics/mining_minigame/stones/stone_test.4bpp"
++       }
+    ]
+```
+
+If you followed each step correctly, you should see this:
+
+<img width="240" height="160" alt="pokeemerald-0" src="https://github.com/user-attachments/assets/629a41ba-5958-477b-b190-204dcf1015f8" />
+
+
 ## Change sounds
 You can change the sound effects used in the mini game, by just changing a these macros, which are also located in `./include/constants/mining_minigame.h`:
 ```c
