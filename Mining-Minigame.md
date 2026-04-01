@@ -43,18 +43,6 @@ Currently, there is only one flag (`MINING_FLAG_USE_DEFAULT_MESSAGE_BOX`). It sp
 ![pokeemerald-0](https://github.com/user-attachments/assets/adc2eb7d-9659-495d-82d3-7100e384b72d)
 ![pokeemerald-1](https://github.com/user-attachments/assets/33909b8f-c21a-43ed-92e6-588748635244)
 
-## Change sounds
-You can change the sound effects used in the mini game, by just changing a these macros, which are also located in `./include/constants/mining_minigame.h`:
-```c
-/*********** SOUNDS ************/
-#define MINING_SE_HIT_HAMMER            SE_M_ROCK_THROW
-#define MINING_SE_HIT_PICKAXE           SE_M_DIG
-#define MINING_SE_HIT_DUG_UP            SE_ICE_STAIRS
-#define MINING_SE_WALL_COLLAPSE         SE_M_EARTHQUAKE
-#define MINING_SE_TOOL_SWITCH           SE_ROTATING_GATE
-#define MINING_SE_ITEM_SPARKLE          SE_RG_CARD_OPEN
-```
-
 ## Debug
 ![pokeemerald-2](https://github.com/user-attachments/assets/8e57196f-76ba-459a-bd6b-5712d14c97dc)
 
@@ -95,7 +83,22 @@ The following macro definitions are available:
 > [!TIP]
 > All item and stone IDs, can be found in `./include/constants/mining_minigame.h`
 
-## Dev notes
+# TUTORIALS
+## Adding new items
+## Deleting items
+## Change sounds
+You can change the sound effects used in the mini game, by just changing a these macros, which are also located in `./include/constants/mining_minigame.h`:
+```c
+/*********** SOUNDS ************/
+#define MINING_SE_HIT_HAMMER            SE_M_ROCK_THROW
+#define MINING_SE_HIT_PICKAXE           SE_M_DIG
+#define MINING_SE_HIT_DUG_UP            SE_ICE_STAIRS
+#define MINING_SE_WALL_COLLAPSE         SE_M_EARTHQUAKE
+#define MINING_SE_TOOL_SWITCH           SE_ROTATING_GATE
+#define MINING_SE_ITEM_SPARKLE          SE_RG_CARD_OPEN
+```
+
+# ARCHIVED DEV COMMENTS
 Old comments I removed from the source code and archived here if I forgot how something worked.
 ```c
     // Zone Split
@@ -146,9 +149,3 @@ static void Terrain_DrawLayerTileToScreen(u8 x, u8 y, u8 layer, u16* ptr);
 #define POS_OFFS_32X32 16
 #define POS_OFFS_64X64 32
 ```
-
-
-# TUTORIALS
-## Adding new items
-## Deleting items
-## Changing sounds
