@@ -2,9 +2,11 @@
 
 ![debug1](https://github.com/user-attachments/assets/d516a004-e5bb-4a3e-a28c-91a5a011d3ce)
 ![debug2](https://github.com/user-attachments/assets/1a62e273-d9ae-4a60-b345-cddb730217bb)
+![pokeemerald-0](https://github.com/user-attachments/assets/26cb77e3-4c18-4092-a74c-e5894a84887f)
+![pokeemerald-1](https://github.com/user-attachments/assets/7c02df60-d65a-4d4a-a8fa-8b9c18a9be59)
 
 The mining minigame from the generation four Pokemon games recreated in Pokemon Emerald using the power of decompilation!
-Me (**vol**) worked on this for an eternity and decided to use **Skeli's** code from his version of the minigame. **Psf** later joined development.
+Me ([vol](https://github.com/volromhacking)) worked on this for an eternity. **[psf](https://github.com/pkmnsnfrn)** later joined development.
 
 ## Credits:
 - [vol](https://github.com/volromhacking) (direct contribution)
@@ -34,36 +36,48 @@ special StartMining
 ```
 It can also be accessed through expansions debug menu under the `Utilities...` tab.
 
-## Flags
+## Flags and Settings
 All flags are located in `./include/constants/mining_minigame.h` and can be turned on/off by setting it to `TRUE` or `FALSE`.
-Currently, there is only one flag (`FLAG_USE_DEFAULT_MESSAGE_BOX`). It specifies which message box to be used in the mini game speech.
+Currently, there is only one flag (`MINING_FLAG_USE_DEFAULT_MESSAGE_BOX`). It specifies which message box to be used in the mini game speech.
 
 ![pokeemerald-0](https://github.com/user-attachments/assets/adc2eb7d-9659-495d-82d3-7100e384b72d)
 ![pokeemerald-1](https://github.com/user-attachments/assets/33909b8f-c21a-43ed-92e6-588748635244)
 
-
 ## Debug
 ![pokeemerald-2](https://github.com/user-attachments/assets/8e57196f-76ba-459a-bd6b-5712d14c97dc)
 
-This mini game has a debug mode that can be turned on or off like a flag. It too is located in `./include/constants/mining_minigame.h` under the macro `DEBUG_ENABLE_ITEM_GENERATION_OPTIONS`.
+This mini game has a debug mode that can be turned on or off like a flag. It too is located in `./include/constants/mining_minigame.h` under the macro `MINING_DEBUG_ENABLE`.
 Enabling it, gives you the ability to modify the following things:
 - Amount of items to be generated
-- Amount of stones to be generated
 - Which items to generate
 - Which stones to generate
 - Max. sprite priority, meaning the sprites are visible even tho they aren't dug up
+- Infinite wall hits, meaning the game never ends and you can hit the wall however often you would like
 
-The following macro definitions are used to modify the item/stone generation:
+The following macro definitions are available:
 ```c
-#define DEBUG_DESIRED_NUMBER_OF_ITEMS   4                           
-#define DEBUG_MININGID_ITEM1            MININGID_THUNDER_STONE
-#define DEBUG_MININGID_ITEM2            MININGID_THUNDER_STONE
-#define DEBUG_MININGID_ITEM3            MININGID_THUNDER_STONE
-#define DEBUG_MININGID_ITEM4            MININGID_THUNDER_STONE
+/*********** DEBUG FLAGS ************/
+#define MINING_DEBUG_ENABLE                                 FALSE
 
-// Setting one of these to `MININGID_NONE` disables that stone
-#define DEBUG_MININGID_STONE1           MININGID_STONE_MUSHROOM1  
-#define DEBUG_MININGID_STONE2           MININGID_STONE_MUSHROOM2
+#if MINING_DEBUG_ENABLE == TRUE
+    #define MINING_DEBUG_ALL_SPRITES_VISIBLE                FALSE
+    #define MINING_DEBUG_INFINITE_HITS                      FALSE
+    #define MINING_DEBUG_ENABLE_ITEM_GENERATION_OPTIONS     FALSE
+    #define MINING_DEBUG_ENABLE_STONE_GENERATION_OPTIONS    FALSE
+
+    #if MINING_DEBUG_ENABLE_ITEM_GENERATION_OPTIONS == TRUE
+        #define MINING_DEBUG_DESIRED_NUMBER_OF_ITEMS   2
+        #define MINING_DEBUG_MININGID_ITEM1            MININGID_THUNDER_STONE
+        #define MINING_DEBUG_MININGID_ITEM2            MININGID_THUNDER_STONE
+        #define MINING_DEBUG_MININGID_ITEM3            MININGID_THUNDER_STONE
+        #define MINING_DEBUG_MININGID_ITEM4            MININGID_THUNDER_STONE
+    #endif
+
+    #if MINING_DEBUG_ENABLE_STONE_GENERATION_OPTIONS == TRUE
+        #define MINING_DEBUG_MININGID_STONE1           MININGID_STONE_MUSHROOM1
+        #define MINING_DEBUG_MININGID_STONE2           MININGID_STONE_MUSHROOM2
+    #endif
+#endif
 ```
 
 > [!TIP]
