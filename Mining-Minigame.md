@@ -137,6 +137,148 @@ Now enable the debug system and also enable the item generation options, so we c
 
 That's it with `include/constants/mining_minigame.h`. Now open `src/mining_minigame.c`.
 
+First, we have to add the `.png` and `.pal` file to the game:
+```diff
+...
+static const u32 gItemSunStoneGfx[] = INCBIN_U32("graphics/mining_minigame/items/sun_stone.4bpp.smol");
+static const u16 gItemSunStonePal[] = INCBIN_U16("graphics/mining_minigame/items/sun_stone.gbapal");
+
+static const u32 gItemOddKeyStoneGfx[] = INCBIN_U32("graphics/mining_minigame/items/odd_key_stone.4bpp.smol");
+static const u16 gItemOddKeyStonePal[] = INCBIN_U16("graphics/mining_minigame/items/odd_key_stone.gbapal");
+
+static const u32 gItemSkullFossilGfx[] = INCBIN_U32("graphics/mining_minigame/items/skull_fossil.4bpp.smol");
+static const u32 gItemArmorFossilGfx[] = INCBIN_U32("graphics/mining_minigame/items/armor_fossil.4bpp.smol");
+static const u16 gItemFossilPal[] = INCBIN_U16("graphics/mining_minigame/items/fossil.gbapal");
+
++ static const u32 gItemFloatStoneGfx[] = INCBIN_U32("graphics/mining_minigame/items/float_stone.4bpp.smol");
++ static const u16 gItemFloatStonePal[] = INCBIN_U16("graphics/mining_minigame/items/float_stone.gbapal");
+```
+
+Then we have to create the sprite sheet struct:
+```diff
+...
+static const struct CompressedSpriteSheet sSpriteSheet_ItemSkullFossil =
+{
+    gItemSkullFossilGfx,
+    64 * 64 / 2,
+    MINING_TAG_ITEM_SKULL_FOSSIL,
+};
+
+static const struct CompressedSpriteSheet sSpriteSheet_ItemArmorFossil =
+{
+    gItemArmorFossilGfx,
+    64 * 64 / 2,
+    MINING_TAG_ITEM_ARMOR_FOSSIL,
+};
+
++ static const struct CompressedSpriteSheet sSpriteSheet_ItemFloatStone =
++ {
++    gItemFloatStoneGfx,
++    64 * 64 / 2,
++    MINING_TAG_ITEM_FLOAT_STONE,
++ };
+
+```
+
+The next step is to add an entry for the new item, inside `MiningItemList[]`:
+
+```diff
+...
+    [MININGID_SKULL_FOSSIL] =
+    {
+        .bagItemId = ITEM_SKULL_FOSSIL,
+        .tag = MINING_TAG_ITEM_SKULL_FOSSIL,
+        .sheet = &sSpriteSheet_ItemSkullFossil,
+        .paldata = gItemFossilPal,
+    },
+    [MININGID_ARMOR_FOSSIL] =
+    {
+        .bagItemId = ITEM_ARMOR_FOSSIL,
+        .tag = MINING_TAG_ITEM_ARMOR_FOSSIL,
+        .sheet = &sSpriteSheet_ItemArmorFossil,
+        .paldata = gItemFossilPal,
+    },
++    [MININGID_FLOAT_STONE] =
++    {
++        .bagItemId = ITEM_FLOAT_STONE,
++        .tag = MINING_TAG_ITEM_FLOAT_STONE,
++        .sheet = &sSpriteSheet_ItemFloatStone,
++        .paldata = gItemFloatStonePal,
++    },
+};
+```
+`.bagItemId` is the item id of the item in the players bag.
+
+The next step is to select a rarity for the item. There are three rarities to select. `Common`, `Uncommon`, `Rare`. I am making this item `Uncommon` by adding the mining id to the respective struct:
+```diff
+static const u32 ItemRarityTable_Common[] =
+{
+    MININGID_HEART_SCALE,
+    MININGID_RED_SHARD,
+    MININGID_BLUE_SHARD,
+    MININGID_YELLOW_SHARD,
+    MININGID_GREEN_SHARD,
+};
+
+static const u32 ItemRarityTable_Uncommon[] =
+{
+    MININGID_IRON_BALL,
+    MININGID_HARD_STONE,
+    MININGID_REVIVE,
+    MININGID_EVER_STONE,
++   MININGID_FLOAT_STONE,
+};
+
+static const u32 ItemRarityTable_Rare[] =
+{
+    MININGID_STAR_PIECE,
+    MININGID_DAMP_ROCK,
+    MININGID_HEAT_ROCK,
+    MININGID_REVIVE_MAX,
+    MININGID_OVAL_STONE,
+    MININGID_LIGHT_CLAY,
+    MININGID_ICY_ROCK,
+    MININGID_SMOOTH_ROCK,
+    MININGID_LEAF_STONE,
+    MININGID_FIRE_STONE,
+    MININGID_WATER_STONE,
+    MININGID_THUNDER_STONE,
+    MININGID_MOON_STONE,
+    MININGID_SUN_STONE,
+    MININGID_ODD_KEY_STONE,
+    MININGID_SKULL_FOSSIL,
+    MININGID_ARMOR_FOSSIL,
+};
+```
+
+The last step is to open `tools/mining_minigame/table.json` and add an entry for your item:
+```diff
+{
+    "items": [
+...
+        {
+            "id": "MININGID_SUN_STONE",
+            "path": "./graphics/mining_minigame/items/sun_stone.4bpp"
+        },
+        {
+            "id": "MININGID_ODD_KEY_STONE",
+            "path": "./graphics/mining_minigame/items/odd_key_stone.4bpp"
+        },
+        {
+            "id": "MININGID_SKULL_FOSSIL",
+            "path": "./graphics/mining_minigame/items/skull_fossil.4bpp"
+        },
+        {
+            "id": "MININGID_ARMOR_FOSSIL",
+            "path": "./graphics/mining_minigame/items/armor_fossil.4bpp"
+        },
++       {
++           "id": "MININGID_FLOAT_STONE",
++           "path": "./graphics/mining_minigame/items/float_stone.4bpp"
++       }
+    ],
+```
+
 ## Deleting items
 ## Change sounds
 You can change the sound effects used in the mini game, by just changing a these macros, which are also located in `./include/constants/mining_minigame.h`:
